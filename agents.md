@@ -7,7 +7,7 @@ Este repo é publico, não pode ter nenhum dado sensivel hardcoded
 Sempre utilize apenas as tags listadas abaixo. Se precisar de uma nova tag, ela deve ser adicionada a esta lista primeiro.
 
 - `blog`
-- `about me`
+- `about-me`
 
 ## 📝 Regras de Validação de Posts
 As seguintes regras são verificadas automaticamente via `npm test` antes de cada deploy:
