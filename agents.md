@@ -1,7 +1,8 @@
-# Regras do Blog Pescador Dev
+# Regras do Blog Darvit
 
 Este arquivo contém as diretrizes para a criação de novos posts no blog, garantindo consistência e qualidade.
 
+Este repo é publico, não pode ter nenhum dado sensivel hardcoded
 ## 🏷️ Tags Permitidas
 Sempre utilize apenas as tags listadas abaixo. Se precisar de uma nova tag, ela deve ser adicionada a esta lista primeiro.
 
@@ -36,3 +37,8 @@ As seguintes regras são verificadas automaticamente via `npm test` antes de cad
    ---
    ```
 3. Execute `npm test` localmente para garantir que tudo está correto antes do push.
+
+## 📊 Google Analytics
+O blog está configurado para usar o Google Analytics via `@next/third-parties`.
+Para ativar, adicione a variável `NEXT_PUBLIC_GA_ID` no seu ambiente (Vercel ou arquivo `.env.local`).
+Exemplo: `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX`
