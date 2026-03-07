@@ -6,17 +6,8 @@ Este repo é publico, não pode ter nenhum dado sensivel hardcoded
 ## 🏷️ Tags Permitidas
 Sempre utilize apenas as tags listadas abaixo. Se precisar de uma nova tag, ela deve ser adicionada a esta lista primeiro.
 
-- `segurança`
-- `nextjs`
-- `react`
-- `tailwind`
-- `css`
-- `frontend`
-- `carreira`
-- `web`
-- `aws`
-- `typescript`
-- `node`
+- `blog`
+- `about me`
 
 ## 📝 Regras de Validação de Posts
 As seguintes regras são verificadas automaticamente via `npm test` antes de cada deploy:
