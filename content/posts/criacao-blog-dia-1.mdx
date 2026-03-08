@@ -1,0 +1,47 @@
+---
+title: "Criação do blog - dia 1"
+description: "Definição do projeto e tecnologias usadas"
+date: "2026-03-07"
+tags: ["blog"]
+---
+
+# Planejamento
+
+Como a ideia é fazer tudo com *pair programming* usando agentes para escrever o código, vamos começar por ele.
+
+Hoje temos muitos agentes como Claude, Cursor e Anti-gravity, mas o que eu usei foi o **Junie** da JetBrains. Como eu já pago o plano para ter acesso à IDE, acabo ganhando junto créditos para a IA e o agente deles. Eu sei que o meu plano também tem acesso ao Claude Agent, mas eu decidi testar o agente deles porque acredito que a integração com a IDE deve ser melhor.
+
+Com o agente decidido, agora precisava ver em que linguagem fazer o blog. Para o *front-end*, acabei escolhendo usar **Next.js**, pois consigo hospedar de forma gratuita na **Vercel** e também ele tem o SSR (Server Side Render), que permite que mecanismos de SEO leiam a página.
+
+Para os posts, eu estava pensando em deixar tudo salvo no banco de dados e ter uma API para retornar esses dados, mas falando com o ChatGPT ele me recomendou ter uma pasta com os posts em formato `.mdx`. Dei uma pesquisada para entender melhor antes de aplicar e achei a ideia válida.
+
+Quebrando a regra de primeiro fazer os testes e depois escrever o código, eu fui direto para o código e pedi para o agente montar a estrutura para mim.
+
+```prompt
+Eu estou querendo fazer um blog sobre as minhas experiencias em desenvolvimento, esse projeto está em next.js com tailwind, mas os posts vão ser feitos em .mdx, monte a estrutura do projeto e crie 3 posts, pode ser em lorem apenas para eu ver como fica
+```
+
+Nisso ele montou para mim o modelo inicial onde eu conseguia navegar e ler os meus posts, com isso, eu já senti a vontade de colocar mais uma funcionalidade, tags nos posts e uma busca por tags.
+
+Nesse ponto eu tentei levar como uma sugestão para ver como seria a resposta e ele não conversou comigo, apenas fez o que eu pedi.
+
+```prompt
+E se a gente colocar tags nos posts e conseguir fazer uma busca por tag, por exemplo eu posso escrever um post sobre segurança, outro sobre aws ou até sobre segurança na aws
+```
+Com isso ele adicionou o que eu pedi. Eu percebi que quando eu for escrever um post novo eu vou copiar um que já existe para ter a base dos metadados, com title, description e tags. Nisso eu já pensei em dois testes, o primeiro ia validar se o título da notícia era único e outro para validar se as tags estão seguindo um padrão de nome.
+
+Novamente pedi à IA para gerar esses testes.
+
+```prompt
+Agora precisamos criar 2 testes, um que valida todos os posts e valida se eles possuem titulos repetidos e outro que valida se as tags estão dentro do padrão que eu quero, por exemplo quero a tag segurança, não seguranca ou melhoria de segurança
+```
+
+Ele gerou o teste de duplicidade de nome sem problemas, mas o de tags ele não fez exatamente o que eu tinha em mente. Pedi um outro ajuste e ele deixou como eu pedi.
+
+Logo em seguida, quando eu fiquei satisfeito com esse MVP, eu decidi criar o repositório no GitHub e deixar ele público para caso alguém veja o blog e queira ver como ele funciona, e já vinculei o git à Vercel para ter a aplicação online.
+
+Ao final do primeiro dia eu tinha um blog funcional que tinha uma espécie de pipe de CI/CD para validar se não quebramos nada antes de mandar para a produção. Ele já pegou um erro onde eu coloquei uma tag inválida no meu primeiro post, comecei bem já.
+
+Devo ter gasto uns 30 a 45 minutos para ter isso tudo funcionando. Admito que o aprendizado com front-end foi zero, mas como esse não é o objetivo eu não vou me preocupar com isso.
+
+Depois que eu terminei o blog eu pensei em ver quantos créditos eu gastei para usar ele. Por mês eu tenho 10 créditos e devo ter gasto uns 2,5 para fazer isso tudo.
