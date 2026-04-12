@@ -1,0 +1,59 @@
+---
+title: "PDF Serverless - Da Plan"
+description: "Fundação do projeto pdf-serverless, os trade-offs que eu tive que fazer e os problemas que eu vi logo no início"
+date: "2026-04-12"
+tags: ["pdf-serverless", "project"]
+---
+
+# Por que esse projeto?
+
+Esse era um projeto que eu já queria desenvolver há algum tempo. Em experiências anteriores, era comum o time precisar editar PDFs para tarefas simples, como remover uma página de um arquivo longo ou adicionar uma página nova. Muitas vezes era necessário otimizar o tamanho do arquivo porque certos sistemas não aceitavam PDFs com mais de 10 MB, mesmo que o documento tivesse centenas de páginas com fotos e precisasse continuar legível.
+
+Os dados manipulados nem sempre eram sensíveis, mas eu sempre ficava com um pé atrás ao utilizar ferramentas de terceiros em versões gratuitas para processar arquivos corporativos. Acabei implementando apenas a otimização de PDF dentro de um sistema interno para ter maior controle das customizações usando o IronPDF, mas nunca levei a ideia de um "ILovePDF privado" para frente porque sabia que não seria prioridade para o negócio naquele momento.
+
+Com o avanço dos agentes de IA, vi a oportunidade de finalmente tirar esse projeto do papel e usá-lo como um laboratório prático para aprender a trabalhar com esses agentes.
+
+# Fundação do projeto
+
+Antes de começar o código, eu precisava de um planejamento, o que chamei de **Da Plan**. Nele, eu deveria definir tudo, desde a parte técnica, como linguagem e arquitetura, até a estratégia de adoção e segurança.
+
+Primeiro foquei em como tornar o projeto atrativo para empresas. Olhando o mercado, vi que já existem concorrentes estabelecidos, então meu diferencial seria criar algo *open source* que pudesse ser instalado dentro da infraestrutura da própria empresa.
+
+Usei o Sentry como inspiração, já que ele permite subir uma instância no próprio ambiente sem custo inicial para testes. Eles fornecem um Docker Compose que sobe tudo em uma VM, e inicialmente eu pensei em seguir por esse caminho.
+
+# Pilares do projeto
+
+O projeto precisa ser, acima de tudo, seguro. Como alguém pode subir o sistema na própria infraestrutura, ele não pode se tornar uma superfície de ataque.
+Ele também deve ser escalável para grandes volumes, possuir uma boa governança com logs detalhados e exclusão automática de arquivos processados após um período.
+Por fim, deve ser o mais fácil possível de implementar. Como esse é o pilar de adoção, algumas escolhas podem priorizar a simplicidade de configuração em vez de uma segurança extremamente complexa que ninguém consiga configurar.
+
+# Trade-offs técnicos
+
+Com os pilares definidos, vieram os desafios de implementação. Meu primeiro dilema foi o Docker Compose. Embora fosse simples, ele exige que o usuário tenha uma VM ou servidor disponível, o que gera um custo fixo de manutenção e monitoramento de espaço em disco.
+
+Decidi mudar a estratégia e fazer tudo **Serverless** usando um provedor de nuvem, escolhendo a AWS por ser a mais utilizada no mercado. Aceitei um certo nível de *lock-in* com a AWS para garantir que a implementação fosse extremamente barata (quase toda dentro do *free tier*), em contraste com o Docker Compose que exigiria recursos de computação constantes.
+
+Para garantir a integração com outros sistemas, o projeto será **API First**. Ele contará com uma fila para servir de *buffer* de processamento e evitar gargalos em picos de volume.
+
+A arquitetura final utiliza SQS para filas, Lambda para o processamento e API Gateway para a exposição dos serviços. Para o armazenamento dos estados e metadados dos *jobs*, escolhi o DynamoDB, enquanto os arquivos físicos ficam no S3.
+
+## Segurança
+
+Como a segurança é um pilar central, a arquitetura foi desenhada para ser resiliente. O usuário precisará de um registro para acessar seus próprios *jobs* e essa senha será protegida com o **Argon2**, que é atualmente o algoritmo de hash mais seguro disponível.
+
+A autenticação entre chamadas será feita via JWT (JSON Web Token). Além disso, cada componente da infraestrutura seguirá o princípio do privilégio mínimo, com políticas de acesso restritas para o DynamoDB, S3 e SQS. Para implantações corporativas, a recomendação será restringir o acesso à API apenas a blocos de IPs específicos da empresa.
+
+## Linguagem e Framework
+
+Por fim, escolhi as ferramentas de desenvolvimento. Inicialmente pensei em Python devido às vastas bibliotecas de manipulação de PDF e baixo tempo de *cold start*, mas me senti desconfortável com questões de segurança na cadeia de suprimentos do ecossistema PIP e a falta de tipagem forte.
+
+Decidi usar **Go (Golang)**. É uma linguagem extremamente performática, possui um tempo de *cold start* excelente para Lambdas e é fortemente tipada. Além disso, o mascote é fofinho, o que é um bônus justo. Estou estudando Go e esse projeto será uma ótima forma de consolidar o conhecimento.
+
+Para o processamento dos arquivos, utilizarei a biblioteca **pdfcpu**, que já cobre as necessidades do MVP como *merge* e *split*. Para o framework de API, escolhi o **Fiber**, que possui uma sintaxe muito amigável para quem já vem do Express do Node.js.
+
+# Decisões Finais
+
+* Projeto totalmente serverless na AWS
+* Estratégia API First
+* Autenticação via JWT e senhas com Argon2
+* Linguagem Go com framework Fiber

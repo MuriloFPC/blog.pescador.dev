@@ -8,6 +8,8 @@ Sempre utilize apenas as tags listadas abaixo. Se precisar de uma nova tag, ela 
 
 - `blog`
 - `about-me`
+- `pdf-serverless`
+- `project`
 
 ## 📝 Regras de Validação de Posts
 As seguintes regras são verificadas automaticamente via `npm test` antes de cada deploy:
